@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Sửa thông tin sản phẩm</h2>
+<form action="/sanPham/update" method="post" th:object="${sanPham}">
+    Id: <input type="text" name="id" th:value="*{id}"><br>
+    Tên: <input type="text" name="ten" th:value="*{ten}"><br>
+    Giá: <input type="text" name="gia" th:value="*{gia}"><br>
+    Bảo hành:
+    Còn bảo hành <input type="radio" name="conBaoHanh" value="true" th:checked="*{conBaoHanh}">
+    Hết bảo hành <input type="radio" name="conBaoHanh" value="false" th:checked="*{!conBaoHanh}"><br>
+    Danh mục:
+    <select name="danhMuc">
+        <th:block th:each="danhMuc : ${listDM}">
+            <option th:value="${danhMuc.id}" th:text="${danhMuc.ten}" th:selected="${danhMuc.id == sanPham.danhMuc.id}"></option>
+        </th:block>
+    </select>
+
+    <br>
+    <button>Luu</button>
+</form>
+</body>
+</html>

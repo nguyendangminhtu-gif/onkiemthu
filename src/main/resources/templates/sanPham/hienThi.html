@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Tìm kiếm theo tên và giá</h2>
+<form action="/sanPham/search" method="get">
+    Tên: <input type="text" name="ten"><br>
+    <br>
+    <button>Search</button>
+</form>
+<h2>Nhập thông tin sản phẩm</h2>
+<form action="/sanPham/add" method="post" th:object="${sp}">
+    Tên: <input type="text" th:field="*{ten}"><i th:errors="*{ten}"></i><br>
+    Giá: <input type="text" th:field="*{gia}"><i th:errors="*{gia}"></i><br>
+    Bảo hành:
+    Còn bảo hành <input type="radio" th:field="*{conBaoHanh}" value="true">
+    Hết bảo hành <input type="radio" th:field="*{conBaoHanh}" value="false"><br>
+    <i th:errors="*{conBaoHanh}"></i>
+    <br>
+    Danh mục:
+    <select th:field="*{danhMuc}">
+        <option value="">Chon danh muc</option>
+        <th:block th:each="danhMuc : ${listDM}">
+                <option th:value="${danhMuc.id}" th:text="${danhMuc.ten}"></option>
+        </th:block>
+    </select>
+    <i th:errors="*{danhMuc}"></i>
+    <br>
+    <button>Luu</button>
+</form>
+<h2>Danh sách sản phẩm</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Còn bảo hành</th>
+            <th>Danh mục</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        <th:block th:each="sp : ${listSP}">
+            <tr th:object="${sp}">
+                <td th:text="*{id}"></td>
+                <td th:text="*{ten}"></td>
+                <td th:text="*{gia}"></td>
+                <td th:text="*{conBaoHanh} == true ? 'Còn bảo hành' : 'Hết bảo hành'"></td>
+                <td th:text="*{danhMuc.ten}"></td>
+                <td>
+                    <a th:href="@{|/sanPham/viewUpdate/*{id}|}">View update</a>
+                    <a th:href="@{|/sanPham/delete?id=*{id}|}">Delete</a>
+                </td>
+            </tr>
+        </th:block>
+    </tbody>
+</table>
+</body>
+</html>

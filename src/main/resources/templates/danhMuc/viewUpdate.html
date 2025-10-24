@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Nhap thong tin danh muc</h2>
+<form action="/danhMuc/update" method="post" th:object="${danhMuc}">
+    Id: <input type="text" name="id" th:value="*{id}"><br>
+    Ten: <input type="text" name="ten" th:value="*{ten}"><br>
+    Cap do: <input type="text" name="capDo" th:value="*{capDo}"><br>
+    He so: <input type="text" name="heSo" th:value="*{heSo}"><br>
+    <button>Luu</button>
+</form>
+</body>
+</html>

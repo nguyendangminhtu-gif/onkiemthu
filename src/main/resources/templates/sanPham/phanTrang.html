@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Danh sách sản phẩm</h2>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Còn bảo hành</th>
+        <th>Danh mục</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <th:block th:each="sp : ${page.getContent()}">
+        <tr th:object="${sp}">
+            <td th:text="*{id}"></td>
+            <td th:text="*{ten}"></td>
+            <td th:text="*{gia}"></td>
+            <td th:text="*{conBaoHanh} == true ? 'Còn bảo hành' : 'Hết bảo hành'"></td>
+            <td th:text="*{danhMuc.ten}"></td>
+            <td>
+                <a th:href="@{|/sanPham/viewUpdate/*{id}|}">View update</a>
+                <a th:href="@{|/sanPham/delete?id=*{id}|}">Delete</a>
+            </td>
+        </tr>
+    </th:block>
+    </tbody>
+</table>
+<a th:href="@{|/sanPham/phanTrang?page=0|}">Firts</a>
+<a th:href="@{|/sanPham/phanTrang?page=${page.isFirst() ? 0 : page.getNumber() - 1}|}">Prev</a>
+<a th:href="@{|/sanPham/phanTrang?page=${page.isLast() ? page.getTotalPages() - 1 : page.getNumber() + 1}|}">Next</a>
+<a th:href="@{|/sanPham/phanTrang?page=${page.getTotalPages() - 1}|}">Last</a>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Danh sach dat phong</h2>
+<table border="1">
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Ten khach hang</th>
+        <th>So dem dat</th>
+        <th>Trang thai</th>
+        <th>Phong</th>
+        <th>Hanh dong</th>
+    </tr>
+    </thead>
+    <tbody>
+    <th:block th:each="dp : ${page.getContent()}">
+        <tr th:object="${dp}">
+            <td th:text="*{id}"></td>
+            <td th:text="*{tenKhachHang}"></td>
+            <td th:text="*{soDemDat}"></td>
+            <td th:text="*{trangThai} == true ? 'Da thanh toan' : 'Chua thanh toan'"></td>
+            <td th:text="*{phong.tenPhong}"></td>
+            <td>
+                <a th:href="@{|/dat-phong/view-update/*{id}|}">View update</a>
+            </td>
+        </tr>
+    </th:block>
+    </tbody>
+</table>
+<a th:href="@{|/dat-phong/phan-trang?page=${page.isLast()?page.getTotalPages()-1:page.getNumber()+1}|}">Next</a>
+<a th:href="@{|/dat-phong/phan-trang?page=${page.isFirst()?0:page.getNumber()-1}|}">Prev</a>
+</body>
+</html>

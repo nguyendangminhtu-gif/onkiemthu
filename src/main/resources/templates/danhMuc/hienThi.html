@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Nhap thong tin danh muc</h2>
+<form action="/danh-muc/add" method="post">
+    Ten: <input type="text" name="ten"><br>
+    Cap do: <input type="text" name="capDo"><br>
+    He so: <input type="text" name="heSo"><br>
+    <button>Luu</button>
+</form>
+<h2>Bảng danh mục</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Tên</th>
+            <th>Cấp độ</th>
+            <th>Hệ số</th>
+        </tr>
+    </thead>
+    <tbody>
+        <th:block th:each="danhMuc : ${danhSach}">
+            <tr th:object="${danhMuc}">
+                <td th:text="*{id}"></td>
+                <td th:text="*{ten}"></td>
+                <td th:text="*{capDo}"></td>
+                <td th:text="*{heSo}"></td>
+                <td>
+                    <a th:href="@{|/danhMuc/viewUpdate/*{id}|}">View Update</a>
+                    <a th:href="@{|/danhMuc/delete?id=*{id}|}">Delete</a>
+                </td>
+            </tr>
+        </th:block>
+    </tbody>
+</table>
+</body>
+</html>
